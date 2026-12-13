@@ -13,13 +13,9 @@
 | `2.html` | Git 项目管理 |
 | `3.html` | 3D 设计 |
 | `4.html` | 3D 打印 |
-| `5.html` | 电子焊接 |
 | `6.html` | 嵌入式计算 |
 | `7.html` | 中期创客项目：桌面 AI 语音助手 |
-| `8.html` | PCB 设计 |
-| `9.html` | 激光切割 |
 | `10.html` | 设计思维 |
-| `11.html` | 期末创新项目（规划中） |
 | `files/robot-3d-model.3mf` | 中期项目外壳 3D 图纸 |
 | `images/midterm-robot.png` | 中期项目成品图 |
 

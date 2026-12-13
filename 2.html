@@ -18,7 +18,6 @@ git status                   # 现在改了什么
 git add -A                   # 把改动放进暂存区
 git commit -m &quot;说明这步做了什么&quot;
 git push                     # 推到 GitHub</code></pre>
-<p>写提交信息的习惯：一条消息说清“做了什么 + 为什么”，例如 <code>fix: 舵机库换 3.2.1，3.x 核心删掉了 ledcSetup</code>。</p>
 <h2>踩过的两个坑</h2>
 <ol>
   <li><strong>中文路径</strong>：arduino-cli 在含中文的目录下编译会莫名失败（日志里出现 <code>�ĵ�</code> 这种乱码），把工程挪到 <code>C:\esp32-build</code> 这类纯英文路径就好了。</li>
