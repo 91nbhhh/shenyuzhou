@@ -13,9 +13,9 @@
 | `2.html` | Git 项目管理 |
 | `3.html` | 3D 设计 |
 | `4.html` | 3D 打印 |
-| `6.html` | 嵌入式计算 |
-| `7.html` | 中期创客项目：桌面 AI 语音助手 |
-| `10.html` | 设计思维 |
+| `5.html` | 嵌入式计算 |
+| `6.html` | 中期创客项目：桌面 AI 语音助手 |
+| `7.html` | 设计思维 |
 | `files/robot-3d-model.3mf` | 中期项目外壳 3D 图纸 |
 | `images/midterm-robot.png` | 中期项目成品图 |
 
