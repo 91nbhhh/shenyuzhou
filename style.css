@@ -31,5 +31,6 @@ ol.toc a{display:flex;gap:12px;align-items:baseline;padding:10px 14px;
          transition:.15s;background:#fff}
 ol.toc a:hover{border-color:#0b6bcb;background:#f4f8ff;transform:translateX(2px)}
 ol.toc .no{color:#8a949e;font-variant-numeric:tabular-nums;min-width:1.6em}
-footer{max-width:860px;margin:0 auto;padding:18px 22px 40px;color:#8a949e;font-size:13px}
-img{max-width:100%;border:1px solid #e9ecef;border-radius:6px;margin:8px 0}
+footer{max-width:860px;margin:0 auto;padding:18px 40px 40px;color:#8a949e;font-size:13px}
+img{max-width:100%;border:1px solid #e9ecef;border-radius:8px;margin:10px 0;display:block}
+p.cap{color:#6b7480;font-size:13.5px;margin-top:-4px}
