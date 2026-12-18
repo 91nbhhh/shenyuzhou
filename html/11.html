@@ -37,7 +37,46 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">二、去了哪家企业</h2></div>
+  <div class="section-header"><h2 class="section-title">二、讲座：芯片的“最后一公里”</h2></div>
+  <div class="section-content">
+<table class="kv">
+<tr><th>时间</th><td>2026-11-15（周日）上午 9:30</td></tr>
+<tr><th>地点</th><td>图书馆一号报告厅</td></tr>
+<tr><th>主题</th><td>芯片的“最后一公里”：封装工艺、设备与材料入门</td></tr>
+<tr><th>主讲人</th><td>李轩墨：长鑫科技封装研发专家，负责 LPDDR FBGA 封装开发与整合。曾在德州仪器（TI）十年，历任晶圆厂量测工程师、驻代工厂工艺质量工程师、封装技术导入工程师、封装工程部门经理；在基板、框架、贴片胶、DAF、塑封料等封装材料与工艺领域经验深厚；主导多项研发 NPI 流程建立，持有 2 项美国专利；西南交通大学光学工程硕士、巴黎中央理工学院通用工程师双硕士。</td></tr>
+<tr><th>目的</th><td>结合一线工程经验，讲封装设备、工艺与材料如何相互配合，帮助看懂工厂参观，也为期末项目指个初步方向。</td></tr>
+</table>
+<p><strong>一、产业链的分工</strong>：芯片设计（Fabless，如海思、联发科、博通、苹果）→ 晶圆制造（Foundry，如中芯国际、台积电、联电、格罗方德）→ 封装与测试（OSAT，如安靠、长电科技、通富微电、日月光、华天）；IDM 如英特尔、三星、德州仪器。</p>
+<p><strong>二、封装即盔甲</strong>：封装是连接芯片内部世界与外部 PCB 的桥梁，核心价值不只是物理保护，还有信号分配、电源分配、散热通道、机械支撑四大功能。</p>
+<p><strong>三、封装工艺流程</strong>：运输（FOSB shipping）→ 晶圆背面减薄（Back Grinding）→ 晶圆切割（Wafer Dicing）→ 晶粒贴片（Die Attach）→ 引线键合（Wire Bonding）→ 注塑塑封（Molding）→ 印字（Marking）→ 植球（Solder-ball Mount + 回流焊）→ 切单（Singulation）。</p>
+<p><strong>四、一颗芯片的结构与材料</strong>：封装是多学科交叉——电子工程（电子系统/信号系统/架构设计）、电磁场电磁波（信号完整性、电源完整性、EMC）、结构物理（封装体结构、散热、疲劳可靠度）、金属材料（金属键合、扩散、可靠度）、高分子材料（封装体树脂、基板树脂、粘合剂）、工业工程（协调整合半导体生产链）。</p>
+<p><strong>五、材料与工艺/设备的对应</strong>（讲座里那张表）：</p>
+<table class="kv">
+<tr><th>DAF 贴片胶膜</th><td>CTE 30/100，Tg 145℃；工艺 Wafer mount（晶圆贴膜机），工具 Roller、ring</td></tr>
+<tr><th>Die 晶粒</th><td>CTE 2.6；工艺 Wafer dicing（机械切片机 / 激光隐切机），工具刀片 / 激光头</td></tr>
+<tr><th>Epoxy 贴片胶</th><td>CTE 40/100，Tg 145℃；工艺 Die attach（贴片机），工具 dispenser、rubber tip、bond block、ejector</td></tr>
+<tr><th>Substrate 基板</th><td>PPG 和 Cu 不同；工艺 Die attach（贴片机）</td></tr>
+<tr><th>Au wire 金线</th><td>CTE 14.2；工艺 Wire bonding（引线键合机），工具劈刀</td></tr>
+<tr><th>EMC 塑封料</th><td>CTE 15/50，Tg 150℃；工艺 Molding（注塑机），工具模腔</td></tr>
+<tr><th>Solder ball 焊球</th><td>CTE 22；工艺 SBM（植球机），工具 mask</td></tr>
+</table>
+<p><strong>六、主要设备与关键参数</strong>：</p>
+<ul>
+  <li><strong>晶圆背面减薄（减薄机 Disco）</strong>：关键参数是主轴转速、研磨速率、去除量；晶圆电路层朝上，正面先贴 BG 膜保护，再由磨轮分级研磨。</li>
+  <li><strong>晶圆切割（切割机 Disco）</strong>：主轴转速、进刀速度、刀高、冷却水流量（L/min）、冷却水温；金刚石刀片（Diamond blade）沿进给方向切。</li>
+  <li><strong>晶粒贴片（贴片机 ASMPT）</strong>：作业轨道 → Dispenser 画胶区（epoxy）→ 贴 die 区（Rubber tip 吸着 die 贴到基板）→ 基板上料区；PBI 区用摄像头做 post bonding inspection，把异常抓出来；取出关键参数 ejector height、pick up force/time，贴装关键参数 bond force/time/temperature。</li>
+  <li><strong>引线键合（键合机 KnS）</strong>：劈刀用金线把 die 上的电信号引到基板；第一焊点参数 USG、scrub、force、temperature、time，第二焊点 scrub、force、temperature、time 等。</li>
+  <li><strong>注塑塑封（注塑机 TOWA）</strong>：Transfer molding 是 EMC 从底部、从基板一侧注入（transfer pressure、合模压力、transfer time、transfer speed、molding temperature、cure time）；Compression molding 是 EMC 在模腔内融化、die/wire 浸润其中被包裹（合模压力、compress speed、compress distance、temperature、cure time）。</li>
+  <li><strong>印字（激光印字机）</strong>：激光功率/频率、深度等。</li>
+  <li><strong>植球 + 回流焊炉</strong>：用助焊剂（Flux）；参数 dip depth、flux pin size、dotting time、dotting cycle、reflow profile（组合参数）等。</li>
+  <li><strong>切单（切单机 Disco）</strong>：和晶圆机械切割概念类似，需要 blade（metal 或 diamond）；不同在于之前晶圆靠 dicing tape/ring 承载，基板靠 jig 承载；参数主轴转速、进给速度、刀高、冷却水流量（L/min）、冷却水温、刀片寿命。</li>
+</ul>
+<p><strong>七、为参观芯未准备的 8 个问题</strong>：讲座最后一页列了背金靶材/蒸发源怎么准备、正面贴什么膜、减薄到多厚、减薄后硅腐蚀/刻蚀干什么、焊片还是锡膏、键合线材料与线径、最怕的缺陷与检测、影响焊接质量的「法/机」——就是下面参观那一节的问题单。</p>
+<p><strong>八、对期末项目的方向</strong>：这场讲座把封装全流程的工艺、设备、材料串成一张网——材料的热性能和尺寸决定工艺窗口，设备参数（转速、压力、温度曲线、真空度）决定良率。期末 Hackathon 要做一个硬件原型，可以从这些工序里找一个具体痛点去做。</p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">三、去了哪家企业</h2></div>
   <div class="section-content">
 <div class="image-container"><img class="project-image" src="../images/visit-sign.jpg" alt="成都高投芯未半导体有限公司（CD Power Semiconductor Co., Ltd）前台：墙上大屏写着 COPOER 芯未半导体，下方是「成都高投芯未半导体有限公司」和「成都森未科技有限公司」" loading="lazy" decoding="async"><div class="image-caption">成都高投芯未半导体有限公司（CD Power Semiconductor Co., Ltd）前台：墙上大屏写着 COPOER 芯未半导体，下方是「成都高投芯未半导体有限公司」和「成都森未科技有限公司」</div></div>
 <p>这次去的是<strong>成都高投芯未半导体有限公司</strong>（COPOER 芯未半导体 / CD Power Semiconductor Co., Ltd），同一面前台墙上还有「成都森未科技有限公司」。</p>
@@ -45,7 +84,7 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">三、活动流程</h2></div>
+  <div class="section-header"><h2 class="section-title">四、活动流程</h2></div>
   <div class="section-content">
 <table class="kv">
 <tr><th>13:45</th><td>犀浦校区东门国旗台集合</td></tr>
@@ -59,7 +98,7 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">四、参观前准备的 8 个问题</h2></div>
+  <div class="section-header"><h2 class="section-title">五、参观前准备的 8 个问题</h2></div>
   <div class="section-content">
 <p>去之前整理了一份问题清单，都是围绕功率器件的背面减薄、焊接、键合、灌胶几道工序问的：</p>
 <ol>
@@ -75,7 +114,7 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">五、现场记录：8 个问题的回答</h2></div>
+  <div class="section-header"><h2 class="section-title">六、现场记录：8 个问题的回答</h2></div>
   <div class="section-content">
 <p>带着上面的问题去问了一圈，把答案按顺序记在这里：</p>
 <table class="kv">
