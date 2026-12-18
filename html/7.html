@@ -24,9 +24,11 @@
 
   <div class="content-container">
 <section class="section">
-  <div class="section-header"><h2 class="section-title">一、这套课学什么</h2></div>
+  <div class="section-header"><h2 class="section-title">一、学习嵌入式计算</h2></div>
   <div class="section-content">
-<p>这一页对应 B 站 17 集系列《简明嵌入式编程》（bloomlj / codes2things，西南交大「从代码到实物」配套视频）：从装 Arduino 环境、Lolin S2 Mini 开发板讲起，一路到 GPIO、模拟量、WiFi WebServer、舵机、DeepSeek AI Agent 和 DS18B20 温度传感器。配套代码在 Gitee：<code>zaoyige/tryesp32</code>。</p>
+<p>这一页学的是嵌入式计算：用一块 <strong>LOLIN S2 Mini</strong>（ESP32-S2 开发板）当主控，跟着 B 站合集《简明嵌入式编程》（17 集，bloomlj / codes2things）从装 Arduino 环境、跑通 HelloWorld 开始，一路做到 GPIO 输入输出、模拟量、WiFi WebServer、舵机、DeepSeek AI Agent 和 DS18B20 温度传感器。</p>
+<p>视频合集：<a href="https://www.bilibili.com/video/BV1kiSHYaEsA" target="_blank" rel="noopener">《简明嵌入式编程》17 集</a>；配套源码：<a href="https://gitee.com/zaoyige/tryesp32" target="_blank" rel="noopener">gitee.com/zaoyige/tryesp32</a>。</p>
+<p><strong>板子</strong>：LOLIN S2 Mini —— ESP32-S2FH4，Type-C USB，4MB Flash，27 个 IO，带 ADC / DAC / I2C / SPI / UART / USB OTG；板上没有独立的 USB 转串口芯片，串口走芯片自带的 USB CDC，所以上传时要用 BOOT 键进下载模式，串口监视器里会显示 <code>LOLIN S2 Mini</code> 和 COM 口号（我用的是 COM16）。</p>
 <table class="kv">
 <tr><th>1 · Arduino IDE 离线包方式安装 ESP32 支持的方法（重制版）</th><td><a href="https://www.bilibili.com/video/BV1kiSHYaEsA">BV1kiSHYaEsA</a></td></tr>
 <tr><th>2 · ESP32 教学开发板新选择 LOLIN S2 MINI</th><td><a href="https://www.bilibili.com/video/BV16ciUYPEoZ">BV16ciUYPEoZ</a></td></tr>
@@ -37,7 +39,7 @@
 <tr><th>7 · ESP32 S2 模拟输入</th><td><a href="https://www.bilibili.com/video/BV1fbf5YxEMz">BV1fbf5YxEMz</a></td></tr>
 <tr><th>8 · ESP32S2 WIFI WebServer 点灯</th><td><a href="https://www.bilibili.com/video/BV1uiKgeDECF">BV1uiKgeDECF</a></td></tr>
 <tr><th>9 · ESP32S2 舵机控制的两个方法</th><td><a href="https://www.bilibili.com/video/BV1djNCeUETQ">BV1djNCeUETQ</a></td></tr>
-<tr><th>10 · 北冥神功 融合程序 ESP32 WIFI 舵机</th><td><a href="https://www.bilibili.com/video/BV1gnASeWEDC">BV1gnASeWEDC</a></td></tr>
+<tr><th>10 · 融合程序：ESP32 WIFI 控制舵机</th><td><a href="https://www.bilibili.com/video/BV1gnASeWEDC">BV1gnASeWEDC</a></td></tr>
 <tr><th>11 · AI Agent Esp32 WIFI 接入 DeepSeek</th><td><a href="https://www.bilibili.com/video/BV1PfwZeiEf3">BV1PfwZeiEf3</a></td></tr>
 <tr><th>12 · ESP32S2 18B20 温度传感器操作</th><td><a href="https://www.bilibili.com/video/BV1ynKTePEhq">BV1ynKTePEhq</a></td></tr>
 <tr><th>13 · 离线编译法安装 Arduino ESP32 支持包</th><td><a href="https://www.bilibili.com/video/BV1To4y1p759">BV1To4y1p759</a></td></tr>
@@ -60,7 +62,21 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">三、数字输出：让 LED 闪</h2></div>
+  <div class="section-header"><h2 class="section-title">三、HelloWorld：串口打印</h2></div>
+  <div class="section-content">
+<p>第一个程序：<code>setup()</code> 里 <code>Serial.begin(115200)</code>，<code>loop()</code> 里每隔一秒打印一行 <code>helloworld!</code>。上传后打开串口监视器（选对 COM 口、波特率 115200）就能看到输出。</p>
+<pre><code>void setup() {
+  Serial.begin(115200);
+}
+void loop() {
+  Serial.println(&quot;helloworld!&quot;);
+  delay(1000);
+}</code></pre>
+<div class="image-container"><img class="project-image" src="../images/hello-serial.png" alt="图：串口监视器（LOLIN S2 Mini，COM16）每行打出 helloworld!——第一个程序跑通，说明板子和工具链都对上了。" loading="lazy" decoding="async"><div class="image-caption">图：串口监视器（LOLIN S2 Mini，COM16）每行打出 helloworld!——第一个程序跑通，说明板子和工具链都对上了。</div></div>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">四、数字输出：让 LED 闪</h2></div>
   <div class="section-content">
 <pre><code>#define LEDPIN 5
 void setup() {
@@ -73,10 +89,11 @@ void loop() {
   delay(100);
 }</code></pre>
 <p>每 0.1 秒翻转一次电平，LED 一亮一灭。数字输出只有高/低两种状态；LED 要串 220Ω 左右的限流电阻，长脚是正极。</p>
+<div class="image-container"><img class="project-image" src="../images/led-breadboard.png" alt="图：面包板上亮着的蓝色 LED + 限流电阻 + 杜邦线（数字输出练习）：LED 串电阻接 GPIO5，另一头接 GND。" loading="lazy" decoding="async"><div class="image-caption">图：面包板上亮着的蓝色 LED + 限流电阻 + 杜邦线（数字输出练习）：LED 串电阻接 GPIO5，另一头接 GND。</div></div>
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">四、数字输入：读取按钮</h2></div>
+  <div class="section-header"><h2 class="section-title">五、数字输入：读取按钮</h2></div>
   <div class="section-content">
 <p>典型接法：GND — 按钮 — 电阻（示例用 3.3K，1K 以上都行）— 3.3V，按钮和电阻的连接点接 GPIO。串口默认打印 <code>1</code>，按下按钮变 <code>0</code>。</p>
 <pre><code>#define BUTTONPIN 40
@@ -92,7 +109,7 @@ void loop() {
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">五、模拟输入：旋钮电位器</h2></div>
+  <div class="section-header"><h2 class="section-title">六、模拟输入：旋钮电位器</h2></div>
   <div class="section-content">
 <pre><code>#define APIN 4
 void setup() {
@@ -107,7 +124,7 @@ void loop() {
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">六、模拟输出：PWM 调光</h2></div>
+  <div class="section-header"><h2 class="section-title">七、模拟输出：PWM 调光</h2></div>
   <div class="section-content">
 <p>ESP32 的 <code>analogWrite</code> 输出的其实是 PWM（占空比），用来调亮度或调速：先用 <code>analogWriteResolution(引脚, 10)</code> 设 10 位分辨率（0–1023），再用 <code>analogWrite</code> 改占空比。</p>
 <pre><code>#define APIN 40
@@ -126,7 +143,7 @@ void loop() {
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">七、WiFi WebServer 点灯</h2></div>
+  <div class="section-header"><h2 class="section-title">八、WiFi WebServer 点灯</h2></div>
   <div class="section-content">
 <p>连上路由器后串口打印 IP 地址，同一 WiFi 下的浏览器打开 <code>http://IP/H</code> 开灯、<code>/L</code> 关灯（示例里 LED 接 GPIO15）。用的是 ESP32 Arduino 核心 3.x 的 <code>NetworkServer</code> / <code>NetworkClient</code>。</p>
 <pre><code>#include &lt;WiFi.h&gt;
@@ -151,7 +168,7 @@ void loop() {
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">八、舵机控制的两个方法</h2></div>
+  <div class="section-header"><h2 class="section-title">九、舵机控制的两个方法</h2></div>
   <div class="section-content">
 <p>舵机靠 50Hz、脉宽 0.5–2.5ms 的 PWM 控制角度：0.5ms ≈ 0°，1.5ms ≈ 90°，2.5ms ≈ 180°。</p>
 <table class="kv">
@@ -159,12 +176,7 @@ void loop() {
 <tr><th>方法 2 · LEDC 硬件 PWM</th><td>不用库：<code>ledcAttach(5, 50, 12)</code> 建 50Hz、12 位 PWM；占空比 = 4096 × 脉宽 / 20ms → 0° 约 102，180° 约 512；不占 CPU、时序更精确</td></tr>
 </table>
 <p>示例的舵机信号脚接 GPIO5。舵机电流大，<strong>要用外部 5V 电源供电并和 ESP32 共地</strong>，别从板子 3.3V 取电。</p>
-  </div>
-</section>
-<section class="section">
-  <div class="section-header"><h2 class="section-title">九、融合程序：「北冥神功」WiFi 控制舵机</h2></div>
-  <div class="section-content">
-<p>把 WebServer 和舵机合到一块：网页里放两个链接，浏览器点 <code>/R</code> 让舵机转到 0°（占空比 4096×0.5/20），点 <code>/L</code> 转到 180°（4096×2.5/20）。对应仓库目录 <code>18WIFIHttpServerServo</code>。</p>
+<div class="image-container"><img class="project-image" src="../images/servo-breadboard.png" alt="图：蓝色舵机（棕 / 红 / 橙三根线）和杜邦线——信号接 GPIO5，舵机电源用外部 5V 并和 ESP32 共地。" loading="lazy" decoding="async"><div class="image-caption">图：蓝色舵机（棕 / 红 / 橙三根线）和杜邦线——信号接 GPIO5，舵机电源用外部 5V 并和 ESP32 共地。</div></div>
   </div>
 </section>
 <section class="section">
@@ -219,15 +231,6 @@ void loop() {
 <tr><th>温度传感器读不出</th><td>4.7kΩ 上拉没接、引脚写错、时序或 CRC 不对</td></tr>
 <tr><th>上传失败 / 找不到串口</th><td>按住 BOOT 再上传；装好 esp32 支持包；换数据线；选对 COM 口</td></tr>
 </table>
-  </div>
-</section>
-<section class="section">
-  <div class="section-header"><h2 class="section-title">十三、代码与资料</h2></div>
-  <div class="section-content">
-<ul>
-  <li>B 站合集《简明嵌入式编程》（17 集）：https://www.bilibili.com/video/BV1kiSHYaEsA</li>
-  <li>Gitee 源码仓库：https://gitee.com/zaoyige/tryesp32</li>
-</ul>
   </div>
 </section>
   </div>
