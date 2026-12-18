@@ -33,7 +33,7 @@
   <div class="section-header"><h2 class="section-title">二、成品</h2></div>
   <div class="section-content">
 <div class="image-container"><img class="project-image" src="../images/midterm-robot.jpg" alt="成品：粉色 3D 打印外壳，方块脑袋正面是亮着的屏幕（一对圆眼睛加微笑），两侧有红外收发管，下面一个底座和两只小胳膊" loading="lazy" decoding="async"><div class="image-caption">成品：粉色 3D 打印外壳，方块脑袋正面是亮着的屏幕（一对圆眼睛加微笑），两侧有红外收发管，下面一个底座和两只小胳膊</div></div>
-<p>外壳三件（机身 / 耳朵 / 胳膊）都是自己建模的，图纸：<a href="../files/robot-3d-model.3mf">files/robot-3d-model.3mf</a>。</p>
+<p>外壳是粉色 PLA 3D 打印的：方形底座 + 坐姿身体（两只小短手）+ 四柱开框的头部；屏幕四角用螺丝固定在正面，两侧各挂一组红外对管，头顶还有一块小板。</p>
   </div>
 </section>
 <section class="section">
@@ -58,13 +58,13 @@
 <ol>
   <li>第一版只把两个舵机固定在纸盒上，确认 yaw / pitch 的动作方向没接反</li>
   <li>第二版按图纸打出底座和机身，先不装屏幕，专门验舵机轴孔的公差</li>
-  <li>第三版装屏幕、走线、压上三角耳朵和胳膊 —— 到这一步才谈得上好看</li>
+  <li>第三版把屏幕装进头框、接好线，再换上一整套粉色外壳 —— 到这一步才谈得上好看</li>
 </ol>
 <h3>测试</h3>
 <ul>
   <li><strong>一说话就重启</strong> → 舵机和主控抢 USB 的 5V，改成舵机单独供电、共地</li>
   <li><strong>云台乱抖</strong> → 早期让模型自由调角度，一句话里能连调七八次；后来写死“必须同时给 yaw 和 pitch、禁止机械重复同一角度”</li>
-  <li><strong>屏幕不亮</strong> → 屏幕买成方孔且驱动不对，换成 1.3 寸 SH116 圆孔版</li>
+  <li><strong>屏幕不亮</strong> → 屏幕选型和驱动对不上，换成 1.3 寸、驱动匹配的屏才正常显示表情</li>
 </ul>
 <h3>复盘</h3>
 <p><strong>先在便宜的纸上失败，比在贵的壳上失败划算。</strong> 第三版才好看，前两版都丑、都能动、都很便宜。</p>
@@ -75,8 +75,8 @@
   <div class="section-content">
 <table class="kv">
 <tr><th>必须使用 ESP 系列开发板</th><td>✅ ESP32 系列开发板（固件跑在 xiaozhi-esp32 上）</td></tr>
-<tr><th>必须选一个或多个部件</th><td>✅ 舵机 × 2（云台上下/左右）+ 屏幕（圆屏显示表情）</td></tr>
-<tr><th>必须包含结构设计（3D 打印 / 激光切割）</th><td>✅ 3D 打印外壳：机身、三角耳朵、胳膊，图纸见下文「3D 设计」</td></tr>
+<tr><th>必须选一个或多个部件</th><td>✅ 舵机 × 2（云台上下/左右）+ 屏幕（显示表情）+ 红外传感器</td></tr>
+<tr><th>必须包含结构设计（3D 打印 / 激光切割）</th><td>✅ 3D 打印外壳：底座 + 身体 + 头部框架</td></tr>
 <tr><th>开发流程记录在个人网页日志</th><td>✅ 本页（从想法到接线、答疑都在这一页）</td></tr>
 </table>
   </div>
@@ -85,33 +85,29 @@
   <div class="section-header"><h2 class="section-title">五、结构</h2></div>
   <div class="section-content">
 <ul>
-  <li><strong>机身</strong>是空心方块，正面开矩形窗给屏幕，左右两侧各开一个舵机轴孔，让云台可以左右转</li>
-  <li><strong>耳朵</strong>两片三角，贴在上盖，纯装饰，但让整机有了辨识度</li>
-  <li><strong>胳膊</strong>两根圆柱坐在底座上，挡住舵机与走线</li>
-  <li><strong>底座</strong>兜住机身，同时给下面的舵机留出走线空间</li>
+  <li><strong>底座</strong>：一块方形的粉色厚板，整机坐在上面，底部平整</li>
+  <li><strong>身体</strong>：粉色坐姿身板，正面伸出两只圆短的小手（脚）</li>
+  <li><strong>头部框架</strong>：四根立柱撑起一个方框，正面装屏幕，顶部封一块蓝色小板，左右两侧各挂一组红外对管（透明 + 黑色各一颗）</li>
+  <li><strong>屏幕</strong>：黑底上亮着两只圆眼睛和一条微笑的弧线，四角用螺丝固定在头框正面</li>
 </ul>
-<p>装配顺序（实际做的）：先把两个舵机固定到底座上、确认轴孔同轴 → 装屏幕、从内侧顶住窗口 → 合上机身 → 贴耳朵 → 最后装胳膊遮走线。</p>
+<p>从实拍能看到的装配关系：屏幕和顶部小板都压在头框上，红外小板挂在两侧，ESP32 开发板和杜邦线都收在头框里面。</p>
   </div>
 </section>
 <section class="section">
   <div class="section-header"><h2 class="section-title">六、3D 设计：外壳模型</h2></div>
   <div class="section-content">
-<p>中期项目的外壳是我自己建模打印的，图纸就是这个仓库里的 3MF 文件，可以直接用切片软件打开：</p>
-<ul>
-  <li><a href="../files/robot-3d-model.3mf">files/robot-3d-model.3mf</a>（11 MB，含全部零件）</li>
-</ul>
+<p>中期项目的外壳是一套 3D 打印件（粉色 PLA），由底座、身体和头部框架拼起来。</p>
 <h3>分成哪几件</h3>
-<p>从成品和图纸可以看得很清楚，一共是这几件：</p>
+<p>从成品照里能看出这几件：</p>
 <ul>
-  <li><strong>底座</strong>：一块方形平台，上面放机身和下摆的两条胳膊</li>
-  <li><strong>机身</strong>：中间的方形壳体，正面开了一扇矩形窗给屏幕，左右两侧各留一个舵机轴的孔</li>
-  <li><strong>耳朵 × 2</strong>：两个三角片，贴在机身上方</li>
-  <li><strong>胳膊 × 2</strong>：圆柱形，安装在下摆两侧</li>
+  <li><strong>底座</strong>：一块方形的厚板，整机坐在上面，重心低、占地不大</li>
+  <li><strong>身体</strong>：坐在底座上的坐姿身板，正面伸出两只圆短的小手（脚）</li>
+  <li><strong>头部框架</strong>：四根立柱撑起一个方框，正面装屏幕，顶部封一块蓝色小板，左右两侧各挂红外对管</li>
 </ul>
 <h3>设计时最在意的两件事</h3>
 <ul>
-  <li><strong>屏幕窗口的尺寸</strong>：窗比屏幕略小一圈，让屏幕从内侧顶住，正面看不到边框胶</li>
-  <li><strong>舵机轴孔的位置</strong>：左右两个孔必须同轴，否则装上去云台会歪；孔位按舵机实际输出轴高度量，不按图纸标称值</li>
+  <li><strong>屏幕的固定</strong>：屏幕四角用螺丝直接拧在头框正面，不用胶，正面边框全露出来不挡显示区</li>
+  <li><strong>走线空间</strong>：头框是通透的，杜邦线和排线从立柱之间的空隙穿过去，拆装、调试都方便</li>
 </ul>
   </div>
 </section>
@@ -121,10 +117,10 @@
 <p>外壳是 FDM 打印的，用粉色 PLA（成品见「二、成品」）。</p>
 <h3>打印时注意的几点</h3>
 <ul>
-  <li>机身是大平底，首层一定要压平，否则四角会翘起来</li>
-  <li>屏幕的那扇窗是<strong>通孔</strong>，切片时别把它当薄壁填上，要在预览里确认窗是真的通的</li>
-  <li>舵机轴孔会缩，按图纸再放大 0.2–0.3 mm，不然轴插不进去</li>
-  <li>三角耳朵单独打、打平躺着，别让尖角悬空</li>
+  <li>底座是一块大平底，首层一定要压平，否则四角会翘起来</li>
+  <li>头部的立柱和边框比较细，切片预览里确认没有断壁和悬空</li>
+  <li>配合孔会缩一点，装配太紧就用尖嘴钳扩孔或者换自攻螺丝</li>
+  <li>粉色 PLA 打出来层纹挺明显，底座上能看出来</li>
 </ul>
 <p>打印参数没有留截图，这一版是直接用切片软件的默认 FDM / PLA 配置打的。</p>
   </div>
@@ -190,12 +186,12 @@
 <tr><th>右红外传感器</th><td>GPIO 13</td></tr>
 <tr><th>脖子左右（yaw 舵机）</th><td>GPIO 38</td></tr>
 <tr><th>脖子上下（pitch 舵机）</th><td>GPIO 39</td></tr>
-<tr><th>屏幕</th><td>1.3 寸圆屏，驱动 SH116，<strong>圆孔</strong>版（方孔装不上支架）</td></tr>
+<tr><th>屏幕</th><td>1.3 寸屏幕，显示表情；四角螺丝固定在头框正面</td></tr>
 <tr><th>电源</th><td>3.3V 稳压模块给传感器/屏，舵机那一侧单独接 5V，共地</td></tr>
 </table>
 <h3>接线图（自己画的）</h3>
 <p>按上面这张引脚表画了一张方框图：</p>
-<div class="image-container"><img class="project-image" src="../images/wiring.svg" alt="接线示意：左边是 3.3V 稳压模块与两个红外、一个触摸模块，中间是 ESP32-S3，右边是两个 MG90S 舵机和 1.3 寸圆屏；红色是电源、橙色是信号、黑色是地" loading="lazy" decoding="async"><div class="image-caption">接线示意：左边是 3.3V 稳压模块与两个红外、一个触摸模块，中间是 ESP32-S3，右边是两个 MG90S 舵机和 1.3 寸圆屏；红色是电源、橙色是信号、黑色是地</div></div>
+<div class="image-container"><img class="project-image" src="../images/wiring.svg" alt="接线示意：左边是 3.3V 稳压模块与两个红外、一个触摸模块，中间是 ESP32-S3，右边是两个 MG90S 舵机和 1.3 寸屏幕；红色是电源、橙色是信号、黑色是地" loading="lazy" decoding="async"><div class="image-caption">接线示意：左边是 3.3V 稳压模块与两个红外、一个触摸模块，中间是 ESP32-S3，右边是两个 MG90S 舵机和 1.3 寸屏幕；红色是电源、橙色是信号、黑色是地</div></div>
   </div>
 </section>
 <section class="section">
@@ -216,10 +212,10 @@
 <tr><th>舵机上下点头不灵活</th><td>固定舵机的那颗螺丝要松一点，拧太紧会把舵机压住</td></tr>
 <tr><th>触摸模块不灵敏</th><td>要用平头螺丝；再排查接线——如果表情能切换但舵机不动，是舵机本身的问题</td></tr>
 <tr><th>盖上外壳红外就不灵</th><td>红外的灯管往外拨一点，别被外壳挡住</td></tr>
-<tr><th>螺丝拧不进、耳朵固定不住</th><td>用尖嘴钳扩孔（不同材料收缩不一样），或者直接换自攻螺丝</td></tr>
-<tr><th>支架装不上屏幕</th><td>屏幕必须买<strong>圆孔</strong>版；不同批次定位孔有偏差时，捏住两边压进去，只固定上面两颗螺丝</td></tr>
+<tr><th>螺丝拧不进、外壳固定不住</th><td>用尖嘴钳扩孔（不同材料收缩不一样），或者直接换自攻螺丝</td></tr>
+<tr><th>屏幕定位孔对不上</th><td>不同批次的屏幕定位孔会有偏差，捏住两边压进去，只固定上面两颗螺丝就行</td></tr>
 <tr><th>转动过程中突然失灵</th><td>接线留一点余量，往上拔松一点，给云台留出活动空间</td></tr>
-<tr><th>屏幕不亮</th><td>确认是 1.3 寸、驱动 SH116、圆孔；排线方向 GND 朝外</td></tr>
+<tr><th>屏幕不亮</th><td>确认是 1.3 寸的屏、驱动对得上；排线方向 GND 朝外</td></tr>
 <tr><th>红外太灵/不灵</th><td>调红外模块上的灵敏度电位器</td></tr>
 <tr><th>识别不到开发板</th><td>数据线要接开发板的 COM 口，按住 BOOT 再上电；电脑里手动选出现的端口</td></tr>
 <tr><th>设备管理器里 FT232R 带黄叹号</th><td>装 FTDI 官方 VCP 驱动：<a href="https://ftdichip.com/cn/drivers/vcp-drivers/">ftdichip.com/cn/drivers/vcp-drivers</a></td></tr>
