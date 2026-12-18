@@ -23,7 +23,7 @@
 | `html/12.html` | 激光切割 |
 | `html/13.html` | 期末黑客松项目 |
 | `files/robot-3d-model.3mf` | 中期项目外壳 3D 图纸 |
-| `images/midterm-robot.png` | 中期项目成品图 |
+| `images/midterm-robot.jpg` | 中期项目成品图 |
 | `images/wiring.svg` | 接线示意图 |
 
 首页 `index.html` 是欢迎页 + `[项目档案]` 卡片墙；子页在 `html/` 下；旧的根目录链接（0–7.html）留了跳转桩。
