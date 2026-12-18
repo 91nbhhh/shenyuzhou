@@ -24,17 +24,16 @@
 
   <div class="content-container">
 <section class="section">
-  <div class="section-header"><h2 class="section-title">一、活动信息（第二课堂页面）</h2></div>
+  <div class="section-header"><h2 class="section-title">一、活动信息</h2></div>
   <div class="section-content">
 <table class="kv">
 <tr><th>活动名称</th><td>【“职”引未来】成都高投芯未半导体有限公司</td></tr>
 <tr><th>活动类型</th><td>第二课堂活动 · 1.0 学时 · 文化沟通与交往能力</td></tr>
 <tr><th>组织单位</th><td>集成电路科学与工程学院（负责教师：李东杰）</td></tr>
 <tr><th>时间地点</th><td>2026-11-26 周四 13:45–17:00；犀浦校区东门国旗台处集合</td></tr>
-<tr><th>报名情况</th><td>105 / 170</td></tr>
 </table>
-<p><strong>活动简介</strong>（二课页面）：“<strong>职</strong>”引未来——校企协同育人第二课堂精品项目以校企合作、产教融合为主线，贯穿整个学年。本次活动组织师生前往成都高投芯未半导体有限公司开展参观研学：园区参观、企业及招聘业务介绍、面对面互动交流，了解企业发展与人才需求、行业前景与职业规划。</p>
-<p>二课页面：<a href="https://ocw.swjtu.edu.cn/yethan/YouthIndex?setAction=courseInfo&courseid=907DF701F44B4401" target="_blank" rel="noopener">西南交通大学第二课堂 · 活动详情</a></p>
+<p><strong>活动简介</strong>：“<strong>职</strong>”引未来——校企协同育人第二课堂精品项目以校企合作、产教融合为主线，贯穿整个学年。本次活动组织师生前往成都高投芯未半导体有限公司开展参观研学：园区参观、企业及招聘业务介绍、面对面互动交流，了解企业发展与人才需求、行业前景与职业规划。</p>
+<p>活动详情页：<a href="https://ocw.swjtu.edu.cn/yethan/YouthIndex?setAction=courseInfo&courseid=907DF701F44B4401" target="_blank" rel="noopener">西南交通大学第二课堂</a></p>
   </div>
 </section>
 <section class="section">
@@ -76,9 +75,19 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">五、现场记录</h2></div>
+  <div class="section-header"><h2 class="section-title">五、现场记录：8 个问题的回答</h2></div>
   <div class="section-content">
-<p><strong>现场看到的 / 问到的</strong>：（待补）</p>
+<p>带着上面的问题去问了一圈，把答案按顺序记在这里：</p>
+<table class="kv">
+<tr><th>1. 背面金属化的材料与准备</th><td>背金（背面金属化）一般用真空镀膜：电子束蒸发或磁控溅射。功率器件常见的是 <strong>Ti / Ni / Ag</strong> 叠层（Ti 做粘附和接触，Ni 做阻挡，Ag 做可焊层）；蒸发设备里是 Ti、Ni、Ag 的蒸发源，溅射设备里对应的是金属靶材。开机前先把腔体抽到高真空（约 10⁻⁶ Torr 量级），检漏、烘烤除气，靶材/蒸发源预清洗，晶圆进腔前再去做油污和氧化层处理。</td></tr>
+<tr><th>2. 正面贴什么膜、为什么</th><td>正面（有器件的那一面）先贴一层<strong>背面研磨保护膜（BG tape）</strong>。一是防止减薄时的冷却水和硅屑污染、划伤正面的金属与钝化层；二是薄片化后晶圆很脆，胶膜帮着撑住晶圆、减少翘曲和碎片。</td></tr>
+<tr><th>3. 减薄到什么厚度、怎么测</th><td>来料硅片常见 6 寸约 650 µm、8 寸约 775 µm（SiC 衬底更薄一些）；功率器件都会大幅减薄来降低通态压降和热阻，IGBT 常见减到约 60–120 µm，SiC 约 100–180 µm（看耐压档位）。减薄机在线测厚，另外用接触式或光学测厚仪按片 / 按批抽检，记录厚度和片内均匀性（TTV）。</td></tr>
+<tr><th>4. 减薄后的硅腐蚀/刻蚀是干什么的</th><td>砂轮磨削会在背面留下一层损伤层和微裂纹，后面有一道湿法腐蚀（酸或碱）或等离子刻蚀把它削掉：释放应力、提高晶圆强度，同时让表面更适合做背金和焊接。和单纯研磨比，研磨是机械去除、会带来新的残余应力；腐蚀是化学反应、不产生机械损伤，专门用来去损伤层。</td></tr>
+<tr><th>5. 焊片还是锡膏</th><td>两种都用。芯片贴装（die attach，芯片焊到 DBC/铜基板上）和底板焊接常用的是一整片<strong>焊片</strong>，配真空回流减少空洞；SMD 小元件、端子/引脚这类用<strong>锡膏</strong>（钢网印刷后过炉）。SiC 高温模块还有用银烧结替代焊料的。</td></tr>
+<tr><th>6. 键合线材料与线径</th><td>功率主回路用的是<strong>粗铝线</strong>（楔形键合），线径常见 125–500 µm，也有用粗铜线或铝带的；课上讲的金线键合是 IC 里的细金线（约 25–50 µm），球焊，走的是信号小电流。区别在电流容量、键合方式（楔焊 vs 球焊）和材料成本。</td></tr>
+<tr><th>7. 最怕的缺陷与检测</th><td>最怕<strong>焊料层空洞</strong>（热阻变大、局部热点）和<strong>键合不良/脱落</strong>（拉力不够、虚焊），还有芯片裂纹、灌胶分层/气泡等。产线上对应有 X-ray 看焊接空洞、超声扫描（C-SAM）看空洞和分层、键合拉力和芯片剪切力抽检、显微镜外观检查这些工位，都会留抽检记录。</td></tr>
+<tr><th>8. 影响焊接的「法 / 机」</th><td>法：温度曲线（升温快慢、峰值温度、液相线以上时间和冷却速率）、真空度（真空回流的真空度与保持时间，用来把焊料里的气泡抽掉）、焊料量（焊片厚度/尺寸、锡膏印刷厚度和钢网开口）、还原气氛/助焊剂、焊前清洁。机：回流炉的温度均匀性、夹具平整度和压力、贴片精度、基板翘曲、焊料厚度公差。控制上，用热电偶测实际温度曲线，焊片和钢网控制焊料量，真空度按曲线设定并保压，焊后靠 X-ray/超声看空洞做反馈。</td></tr>
+</table>
   </div>
 </section>
   </div>
