@@ -22,7 +22,6 @@
 | `html/11.html` | 讲座与企业参观 |
 | `html/12.html` | 激光切割 |
 | `html/13.html` | 期末黑客松项目 |
-| `html/14.html` | 设计思维 |
 | `files/robot-3d-model.3mf` | 中期项目外壳 3D 图纸 |
 | `images/midterm-robot.png` | 中期项目成品图 |
 | `images/wiring.svg` | 接线示意图 |

@@ -37,18 +37,52 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">三、课程要求对照</h2></div>
+  <div class="section-header"><h2 class="section-title">三、设计过程（共情 → 定义 → 构思 → 原型 → 测试）</h2></div>
+  <div class="section-content">
+<h3>共情：先看自己桌上缺什么</h3>
+<p>起点是观察，不是灵感。我桌上已经有屏幕、有开发板，缺的是一个“会回应的东西” —— 不是功能，而是朝哪个方向动一下、亮一下，让人知道它在听。</p>
+<ul>
+  <li>想让它<strong>转头</strong>：说话的时候看向我，比一直在正前方自然</li>
+  <li>想让它<strong>会累</strong>：连续对话几次之后自己低下头，比一直瞪着不动更像活着</li>
+  <li>不想让它<strong>占地方</strong>：桌面就这么大，底座不能超过一张便签</li>
+</ul>
+<h3>定义问题：压成一句能判断对错的话</h3>
+<p><strong>做一个放得住、会对说话转头点头的桌面小家伙；成本可控，坏了自己能修。</strong>这句话后面每个决定都拿它量：能不能修、占不占地方、动作是不是“回应”。</p>
+<h3>构思：三条路，选一条</h3>
+<table class="kv">
+<tr><th>机械臂式（三轴以上）</th><td>动作自由度高，但关节多、结构难打印、调试周期长 —— 放弃</td></tr>
+<tr><th>轮子底盘</th><td>能跑，但桌上用不上，还占地方 —— 放弃</td></tr>
+<tr><th>两轴云台 + 一体外壳</th><td>只要两个舵机，动作语义清楚（点头 / 转向），结构能整件 3D 打印 —— 选这个</td></tr>
+</table>
+<h3>原型：先能转，再好看</h3>
+<ol>
+  <li>第一版只把两个舵机固定在纸盒上，确认 yaw / pitch 的动作方向没接反</li>
+  <li>第二版按图纸打出底座和机身，先不装屏幕，专门验舵机轴孔的公差</li>
+  <li>第三版装屏幕、走线、压上三角耳朵和胳膊 —— 到这一步才谈得上好看</li>
+</ol>
+<h3>测试</h3>
+<ul>
+  <li><strong>一说话就重启</strong> → 舵机和主控抢 USB 的 5V，改成舵机单独供电、共地</li>
+  <li><strong>云台乱抖</strong> → 早期让模型自由调角度，一句话里能连调七八次；后来写死“必须同时给 yaw 和 pitch、禁止机械重复同一角度”</li>
+  <li><strong>屏幕不亮</strong> → 屏幕买成方孔且驱动不对，换成 1.3 寸 SH116 圆孔版</li>
+</ul>
+<h3>复盘</h3>
+<p><strong>先在便宜的纸上失败，比在贵的壳上失败划算。</strong> 第三版才好看，前两版都丑、都能动、都很便宜。</p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">四、课程要求对照</h2></div>
   <div class="section-content">
 <table class="kv">
 <tr><th>必须使用 ESP 系列开发板</th><td>✅ ESP32 系列开发板（固件跑在 xiaozhi-esp32 上）</td></tr>
 <tr><th>必须选一个或多个部件</th><td>✅ 舵机 × 2（云台上下/左右）+ 屏幕（圆屏显示表情）</td></tr>
-<tr><th>必须包含结构设计（3D 打印 / 激光切割）</th><td>✅ 3D 打印外壳：机身、三角耳朵、胳膊，图纸见上</td></tr>
-<tr><th>开发流程记录在个人网页日志</th><td>✅ 本页 + 第 3/4/5 页</td></tr>
+<tr><th>必须包含结构设计（3D 打印 / 激光切割）</th><td>✅ 3D 打印外壳：机身、三角耳朵、胳膊，图纸见下文「3D 设计」</td></tr>
+<tr><th>开发流程记录在个人网页日志</th><td>✅ 本页（从想法到接线、答疑都在这一页）</td></tr>
 </table>
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">四、结构</h2></div>
+  <div class="section-header"><h2 class="section-title">五、结构</h2></div>
   <div class="section-content">
 <ul>
   <li><strong>机身</strong>是空心方块，正面开矩形窗给屏幕，左右两侧各开一个舵机轴孔，让云台可以左右转</li>
@@ -60,17 +94,95 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">五、踩过的坑</h2></div>
+  <div class="section-header"><h2 class="section-title">六、3D 设计：外壳模型</h2></div>
   <div class="section-content">
-<table class="kv">
-<tr><th>编译报 <code>ledcSetup</code> 未定义</th><td>ESP32Servo 1.1.2 用的是 ESP32 核心 2.x 的 API，3.x 已删除（换成 ledcAttach 等）；升级到 3.2.1 解决</td></tr>
-<tr><th><code>invalid UTF-8</code> 编译报错</th><td>不是代码问题，是工程路径含中文；把工程放到 C:\esp32-build 这类英文路径即可</td></tr>
-</table>
-<p>第 5 页那份动作配置也是踩出来的：早期让模型自由调用 set_servo，结果它一句话里连调七八次、角度还重复，云台抖得像个节拍器。后来才加上“必须同时给 yaw 和 pitch、禁止机械重复、动作完回中”这几条硬约束。</p>
+<p>中期项目的外壳是我自己建模打印的，图纸就是这个仓库里的 3MF 文件，可以直接用切片软件打开：</p>
+<ul>
+  <li><a href="../files/robot-3d-model.3mf">files/robot-3d-model.3mf</a>（11 MB，含全部零件）</li>
+</ul>
+<h3>分成哪几件</h3>
+<p>从成品和图纸可以看得很清楚，一共是这几件：</p>
+<ul>
+  <li><strong>底座</strong>：一块方形平台，上面放机身和下摆的两条胳膊</li>
+  <li><strong>机身</strong>：中间的方形壳体，正面开了一扇矩形窗给屏幕，左右两侧各留一个舵机轴的孔</li>
+  <li><strong>耳朵 × 2</strong>：两个三角片，贴在机身上方</li>
+  <li><strong>胳膊 × 2</strong>：圆柱形，安装在下摆两侧</li>
+</ul>
+<h3>设计时最在意的两件事</h3>
+<ul>
+  <li><strong>屏幕窗口的尺寸</strong>：窗比屏幕略小一圈，让屏幕从内侧顶住，正面看不到边框胶</li>
+  <li><strong>舵机轴孔的位置</strong>：左右两个孔必须同轴，否则装上去云台会歪；孔位按舵机实际输出轴高度量，不按图纸标称值</li>
+</ul>
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">六、接线（实际引脚）</h2></div>
+  <div class="section-header"><h2 class="section-title">七、3D 打印</h2></div>
+  <div class="section-content">
+<p>外壳是 FDM 打印的，用浅蓝色 PLA（成品见「二、成品」）。</p>
+<h3>打印时注意的几点</h3>
+<ul>
+  <li>机身是大平底，首层一定要压平，否则四角会翘起来</li>
+  <li>屏幕的那扇窗是<strong>通孔</strong>，切片时别把它当薄壁填上，要在预览里确认窗是真的通的</li>
+  <li>舵机轴孔会缩，按图纸再放大 0.2–0.3 mm，不然轴插不进去</li>
+  <li>三角耳朵单独打、打平躺着，别让尖角悬空</li>
+</ul>
+<p>打印参数没有留截图，这一版是直接用切片软件的默认 FDM / PLA 配置打的。</p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">八、嵌入式计算（云台控制）</h2></div>
+  <div class="section-content">
+<h3>云台控制：两个舵机怎么动</h3>
+<p>中期项目的动作部分是两个舵机组成的云台：一个管左右（yaw），一个管上下（pitch）。角度约定统一成 0–180 的一维数值，写在下发的配置里，模型按这套约定调用：</p>
+<table class="kv">
+<tr><th>yaw = 90</th><td>正中（默认朝向）</td></tr>
+<tr><th>yaw = 30 / 150</th><td>向左 / 向右偏</td></tr>
+<tr><th>pitch = 90</th><td>平视</td></tr>
+<tr><th>pitch = 60</th><td>向下（低头）</td></tr>
+<tr><th>pitch = 160</th><td>向上（抬头看天花板）</td></tr>
+</table>
+<h3>动作库（我配置给模型的）</h3>
+<table class="kv">
+<tr><th>歪头看（疑惑）</th><td>yaw 转到 30 或 150，pitch 保持 90</td></tr>
+<tr><th>看天花板（发呆/惊讶）</th><td>pitch 转到 160，yaw 保持 90</td></tr>
+<tr><th>回中（结束动作/默认）</th><td>调用 center_servo</td></tr>
+<tr><th>表示同意</th><td>pitch 降到 60，再回 90</td></tr>
+<tr><th>表示拒绝</th><td>pitch 保持 90，yaw 在 30 和 150 之间温和摆动一次</td></tr>
+<tr><th>听到有趣的事</th><td>yaw = 30, pitch = 150（歪头仰望）</td></tr>
+<tr><th>回应呼唤（你好/在吗）</th><td>center_servo 回中，同时抬头 pitch = 110</td></tr>
+</table>
+<h3>执行要点</h3>
+<p>这几条是写给模型的硬约束，比动作本身重要：</p>
+<ul>
+  <li><strong>必须</strong>同时设置 yaw 和 pitch（例如 yaw=150, pitch=120 表示向右上方看），允许灵活组合</li>
+  <li><strong>禁止</strong>机械重复同一个角度、禁止在回复里说出工具名称、禁止不必要时疯狂调用 set_servo（系统里有防抖保护）</li>
+  <li>动作做完尽量回中，除非台词明确要求停在某个方向</li>
+</ul>
+<h3>示例</h3>
+<pre><code>打招呼：set_servo(30, 110) -&gt; set_servo(150, 110) -&gt; center_servo()
+         （左右环顾打招呼）
+思考问题：set_servo(90, 150) -&gt; 停顿 -&gt; set_servo(90, 90)
+         （仰望天花板后回神）
+无辜卖萌：set_servo(45, 80)（向左前下方低头歪头）
+兴奋欢呼：set_servo(90, 160) + 输出 emotion: &quot;happy&quot;
+         （抬头看天并配合开心情绪）</code></pre>
+<h3>创意原则</h3>
+<ol>
+  <li><strong>联动</strong>：说话内容、云台动作、情绪标签三合一。比如说到“看那边”，同时调用 set_servo 转头</li>
+  <li><strong>节奏</strong>：边说话边做动作，不要说完再补一个机械动作</li>
+  <li><strong>自然过渡</strong>：主动动作结束后调用 center_servo 归位，或依靠硬件的情绪动作自动回中</li>
+</ol>
+<h3>几个发挥的例子</h3>
+<ul>
+  <li>害羞：硬件自动低头 + 主动调用 yaw=45, pitch=45</li>
+  <li>惊讶：set_servo(90, 160)（猛然抬头）+ emotion: happy</li>
+  <li>寻找：set_servo(30, 90) -> set_servo(150, 90) -> set_servo(90, 90)（左右扫视）</li>
+  <li>委屈：只输出 emotion: crying（硬件会自动深深低头，不用再调工具）</li>
+</ul>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">九、接线（实际引脚）</h2></div>
   <div class="section-content">
 <p>这套板子的引脚：</p>
 <table class="kv">
@@ -87,7 +199,17 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">七、问题答疑</h2></div>
+  <div class="section-header"><h2 class="section-title">十、踩过的坑</h2></div>
+  <div class="section-content">
+<table class="kv">
+<tr><th>编译报 <code>ledcSetup</code> 未定义</th><td>ESP32Servo 1.1.2 用的是 ESP32 核心 2.x 的 API，3.x 已删除（换成 ledcAttach 等）；升级到 3.2.1 解决</td></tr>
+<tr><th><code>invalid UTF-8</code> 编译报错</th><td>不是代码问题，是工程路径含中文；把工程放到 C:\esp32-build 这类英文路径即可</td></tr>
+</table>
+<p>上面「嵌入式计算」那份动作配置也是踩出来的：早期让模型自由调用 set_servo，结果它一句话里连调七八次、角度还重复，云台抖得像个节拍器。后来才加上“必须同时给 yaw 和 pitch、禁止机械重复、动作完回中”这几条硬约束。</p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">十一、问题答疑</h2></div>
   <div class="section-content">
 <p>把教程里的答疑表和自己踩的坑并成一张表，按“先查什么”排序：</p>
 <table class="kv">
