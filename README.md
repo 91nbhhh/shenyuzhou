@@ -1,4 +1,4 @@
-# 从代码到实物 · 个人 HTMLLog
+# 从代码到实物 · 个人网页日志
 
 沈裕洲（2026112709）· 西南交通大学 · 集成电路学院 · 从代码到实物：造你所想（COM）
 
@@ -27,7 +27,7 @@
 | `images/midterm-robot.png` | 中期项目成品图 |
 | `images/wiring.svg` | 接线示意图 |
 
-首页 `index.html` 是 landing + `[PROJECT.ARCHIVE]` 卡片墙；子页在 `html/` 下；旧的根目录链接（0–7.html）留了跳转桩。
+首页 `index.html` 是欢迎页 + `[项目档案]` 卡片墙；子页在 `html/` 下；旧的根目录链接（0–7.html）留了跳转桩。
 
 ## 怎么更新
 
