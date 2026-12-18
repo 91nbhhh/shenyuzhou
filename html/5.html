@@ -26,7 +26,7 @@
 <section class="section">
   <div class="section-header"><h2 class="section-title">一、这节课做什么</h2></div>
   <div class="section-content">
-<p>手工焊接入门：认全一套焊接工具，在洞洞板上练直插焊点（线头 / 元件脚），再给一块 ESP32-S3 开发板焊上排针。</p>
+<p>手工焊接入门：认全一套焊接工具，在洞洞板上练直插焊点（线头 / 元件脚），给一块 ESP32-S3 开发板焊上排针；再用锡膏 + 加热台学贴片元件焊接，焊好一块 LED 板并通电点亮。</p>
   </div>
 </section>
 <section class="section">
@@ -40,6 +40,7 @@
   <li><strong>烙铁架 + 清洁海绵</strong>：烙铁不用时插回架子；海绵蘸水挤干后用来擦烙铁头。</li>
   <li><strong>斜口钳</strong>：剪元件脚、剪线头。</li>
   <li><strong>吸锡器</strong>：拆焊用，把熔化的锡吸走，焊错了可以返工。</li>
+  <li><strong>锡膏、加热台、镊子</strong>：贴片元件那套，见第七节。</li>
 </ul>
   </div>
 </section>
@@ -84,7 +85,37 @@
   </div>
 </section>
 <section class="section">
-  <div class="section-header"><h2 class="section-title">六、安全与注意点</h2></div>
+  <div class="section-header"><h2 class="section-title">六、贴片元件焊接：锡膏 + 加热台</h2></div>
+  <div class="section-content">
+<p>贴片（SMD）元件又小又多，一个个拿烙铁焊太慢，我们学了用 <strong>锡膏 + 加热台</strong> 一次焊一整面：先在焊盘上点锡膏、用镊子摆好元件，再把整块板子放上加热台，靠回流让锡膏熔化焊住元件。</p>
+<div class="image-container"><img class="project-image" src="../images/solder-smt-bare.jpg" alt="图：还没贴元件的蓝色 LED 板：外圈 20 个直插 LED 的圆焊盘，中间一圈是小贴片 LED，边上还有电阻、二极管和两排插针的焊盘。" loading="lazy" decoding="async"><div class="image-caption">图：还没贴元件的蓝色 LED 板：外圈 20 个直插 LED 的圆焊盘，中间一圈是小贴片 LED，边上还有电阻、二极管和两排插针的焊盘。</div></div>
+<div class="image-container"><img class="project-image" src="../images/solder-smt-bench.jpg" alt="焊接现场：绿色防静电台面上的烙铁架、电烙铁，旁边是还没装元件的板子和排针。" loading="lazy" decoding="async"><div class="image-caption">焊接现场：绿色防静电台面上的烙铁架、电烙铁，旁边是还没装元件的板子和排针。</div></div>
+<p><strong>锡膏和加热台的做法（自己记的笔记）：</strong></p>
+<ol>
+  <li><strong>装锡膏针筒</strong>：拧下针筒前端白色保护盖通气 → 拔掉尾部防漏底盖 → 从尾部插入推杆往前推、排掉空气（前端出胶口冒一点锡膏就停）→ 顺时针拧紧黄色点胶针头 → 试挤顺畅再往焊盘上点。</li>
+  <li><strong>挤锡膏</strong>：0603 / 0805 的焊盘只挤半颗小米粒大小，盖住焊盘 50–70%，四周还能看到一圈金属焊盘；挤完把推杆往回拉 1–2 mm 卸压，防余压继续渗膏。</li>
+  <li><strong>放元件</strong>：用镊子夹着元件轻轻按进锡膏粘住（别在板子上拖着蹭）。</li>
+  <li><strong>平稳上台</strong>：全贴好后用镊子夹住 PCB 边缘水平放到加热台上，手要稳，别把刚摆好的元件震歪。</li>
+  <li><strong>控温</strong>：有铅锡膏熔点约 183 °C，加热台设 220–240 °C 就够（分段曲线可设 150 °C 预热 40 秒 → 230 °C）；别为了快调到 260 °C 以上，板子会烤黄起泡、焊盘脱落。</li>
+  <li><strong>看焊点收尾</strong>：锡膏从暗灰泥状变成光亮的银白色液态、元件在表面张力下自动回正后，再停 2–3 秒马上夹起，放隔热垫上静置 15 秒等锡凝固再检查。</li>
+</ol>
+<ul>
+  <li><strong>只能焊单面</strong>：PCB 背面要平整，背面已经焊了直插元件的板子不能直接放加热台。</li>
+  <li><strong>塑料件留到最后</strong>：排针排母、拨动开关、USB 塑料座不耐高温，等贴片焊完冷却后再用烙铁手焊。</li>
+  <li><strong>高温防烫 + 有铅防护</strong>：加热台面板和刚下台的 PCB 有 200 °C 以上，全程用镊子夹，离开工位前确认关掉加热开关；摸过锡膏要洗手、现场通风。</li>
+</ul>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">七、焊好的 LED 板：上电点亮</h2></div>
+  <div class="section-content">
+<div class="image-container"><img class="project-image" src="../images/solder-led-lit.jpg" alt="图：焊好的板子上电了——外圈 20 颗直插红色 LED 全亮，中间一圈贴片 LED 也在发光，电源开关拨到 ON。" loading="lazy" decoding="async"><div class="image-caption">图：焊好的板子上电了——外圈 20 颗直插红色 LED 全亮，中间一圈贴片 LED 也在发光，电源开关拨到 ON。</div></div>
+<p>把贴片元件用加热台焊完、直插的 LED、排针、开关和电容再用烙铁补上，接上电源一亮全对：说明锡膏的量、元件方向和贴片位置都没出大错。</p>
+<p>参考视频（课上放的贴片焊接演示）：<a href="https://www.bilibili.com/video/BV1c6nc6tEDZ/" target="_blank" rel="noopener">B 站 BV1c6nc6tEDZ</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">八、安全与注意点</h2></div>
   <div class="section-content">
 <ul>
   <li>烙铁头 300 °C 以上，只拿手柄、别碰金属，也别把电源线夹在桌边；用完马上放回烙铁架。</li>
