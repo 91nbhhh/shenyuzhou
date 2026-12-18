@@ -18,15 +18,80 @@
     <h1 class="project-title">电子焊接</h1>
     <div class="project-status-bar">
       <div class="status-dot"></div>
-      <span class="status-text">进行中 · 2026</span>
+      <span class="status-text">已完成 · 2026</span>
     </div>
   </header>
 
   <div class="content-container">
 <section class="section">
-  <div class="section-header"><h2 class="section-title">待补</h2></div>
+  <div class="section-header"><h2 class="section-title">一、这节课做什么</h2></div>
   <div class="section-content">
-<div class="todo">这一页还没写：等内容补上后再来填。</div>
+<p>手工焊接入门：认全一套焊接工具，在洞洞板上练直插焊点（线头 / 元件脚），再给一块 ESP32-S3 开发板焊上排针。</p>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">二、工具与材料</h2></div>
+  <div class="section-content">
+<div class="image-container"><img class="project-image" src="../images/solder-tools.jpg" alt="这一桌就是全部家当：左上是焊锡丝，左下是松香，中间黑盒子是烙铁架（里面黄色的是清洁海绵），红色手柄是斜口钳，右边橙色筒是吸锡器。" loading="lazy" decoding="async"><div class="image-caption">这一桌就是全部家当：左上是焊锡丝，左下是松香，中间黑盒子是烙铁架（里面黄色的是清洁海绵），红色手柄是斜口钳，右边橙色筒是吸锡器。</div></div>
+<ul>
+  <li><strong>电烙铁</strong>：加热焊盘和引脚的，手柄上有调温旋钮，尖头。</li>
+  <li><strong>焊锡丝</strong>：中间带松香的细锡丝，一碰热的东西就化。</li>
+  <li><strong>松香</strong>：帮焊盘去氧化、让锡更容易润湿；也能给烙铁头上锡。</li>
+  <li><strong>烙铁架 + 清洁海绵</strong>：烙铁不用时插回架子；海绵蘸水挤干后用来擦烙铁头。</li>
+  <li><strong>斜口钳</strong>：剪元件脚、剪线头。</li>
+  <li><strong>吸锡器</strong>：拆焊用，把熔化的锡吸走，焊错了可以返工。</li>
+</ul>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">三、电烙铁</h2></div>
+  <div class="section-content">
+<div class="image-container"><img class="project-image" src="../images/solder-iron.jpg" alt="图：带调温旋钮的电烙铁，尖头。" loading="lazy" decoding="async"><div class="image-caption">图：带调温旋钮的电烙铁，尖头。</div></div>
+<ol>
+  <li><strong>预热</strong>：通电等烙铁头热起来（一般手柄调到 300–350 °C 一带，看焊锡丝能不能马上化）。</li>
+  <li><strong>上锡护头</strong>：新烙铁头或刚清洁完的烙铁头先挂一层薄锡，防氧化、导热也快。</li>
+  <li><strong>加热</strong>：烙铁头斜着同时贴住焊盘和引脚，停 1–2 秒让两边一起热。</li>
+  <li><strong>送锡</strong>：焊锡丝从烙铁的对侧送上去，锡自己在焊盘上铺开。</li>
+  <li><strong>撤</strong>：先撤锡丝、再撤烙铁（顺序反了锡丝会粘在烙铁上）。</li>
+  <li><strong>检查</strong>：好焊点是小圆锥（火山口）形、表面光亮光滑、把焊盘盖住；不然就要补焊。</li>
+</ol>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">四、我练的焊点</h2></div>
+  <div class="section-content">
+<div class="image-container"><img class="project-image" src="../images/solder-practice.jpg" alt="图：绿色洞洞板上焊的几根引线，焊盘上的锡成小圆锥、发亮，说明温度和时间差不多。" loading="lazy" decoding="async"><div class="image-caption">图：绿色洞洞板上焊的几根引线，焊盘上的锡成小圆锥、发亮，说明温度和时间差不多。</div></div>
+<p><strong>对照着看几种常见毛病：</strong></p>
+<table class="kv">
+<tr><th>虚焊（冷焊）</th><td>焊点发暗、粗糙像豆腐渣，或者看着根本没焊上——多是没加热够或焊盘脏；重新加热补锡就好。</td></tr>
+<tr><th>锡太少 / 太多</th><td>太少盖不住焊盘、不牢；太多堆成锡球，还可能碰到旁边的焊盘连锡。</td></tr>
+<tr><th>桥连（连锡）</th><td>相邻两个焊盘被一条锡连在一起——用吸锡器吸掉，或烙铁尖轻轻挑开。</td></tr>
+<tr><th>焊盘翘起</th><td>加热太久或用力压，铜箔从板上脱落——每次加热别超过几秒。</td></tr>
+<tr><th>助焊剂残渣</th><td>焊点周围发黄发粘的松香残留，一般不影响导电，清理掉更好看。</td></tr>
+</table>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">五、给 ESP32-S3 开发板焊排针</h2></div>
+  <div class="section-content">
+<div class="image-container"><img class="project-image" src="../images/solder-board.jpg" alt="图：紫色 ESP32-S3 开发板，排针已经焊上去；左边能看到 RST 按键和 Type-C 口。" loading="lazy" decoding="async"><div class="image-caption">图：紫色 ESP32-S3 开发板，排针已经焊上去；左边能看到 RST 按键和 Type-C 口。</div></div>
+<ol>
+  <li>先把排针插在洞洞板或泡沫上摆正，再把开发板扣上去，这样排针不会歪。</li>
+  <li>先只焊一排最两头的两个脚，翻过来看板子是不是贴平，不平就融了重摆。</li>
+  <li>再逐个焊剩下的脚，每脚都要焊透成小圆锥；相邻脚别连锡。</li>
+  <li>焊完用万用表蜂鸣挡量一量相邻脚，确认没有短路；再上电试一下。</li>
+</ol>
+  </div>
+</section>
+<section class="section">
+  <div class="section-header"><h2 class="section-title">六、安全与注意点</h2></div>
+  <div class="section-content">
+<ul>
+  <li>烙铁头 300 °C 以上，只拿手柄、别碰金属，也别把电源线夹在桌边；用完马上放回烙铁架。</li>
+  <li>松香烟有刺激性，头别凑太近，工作台通风。</li>
+  <li>清洁海绵湿了要挤干，别滴水到烙铁上；烙铁头氧化发黑可以蘸松香、重新上锡。</li>
+  <li>剪下来的引脚头会飞——剪的时候避开眼睛，用手挡一下。</li>
+</ul>
   </div>
 </section>
   </div>
