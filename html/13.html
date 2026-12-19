@@ -50,7 +50,7 @@
 <p>按时间轴记录，每段带文字和草图 / 照片：</p>
 <h3>周五晚（12/18）· 定题、读材料</h3>
 <ul>
-  <li>领到的材料：一台 ARM5 机械臂（5 个 MG995 舵机、ESP32-DevKitC-32E + 30P 扩展板、9 V 2 A 电源）和几盘 3D 打印件：分选机主体 1–4、爪子、底座。</li>
+  <li>领到的材料：一台 ARM5 机械臂（5 路 MG995 金属齿舵机、ESP32 主控 + 30P 扩展板、9 V 2 A 电源适配器 + DC 直流转接口、螺丝若干）和几盘 3D 打印件：分选机主体 1–4、爪子、底座。</li>
   <li>把 <code>servo_control_serial_esp32.ino</code>（376 行）从头读了一遍：5 路舵机用 LEDC 硬件 PWM（50 Hz、500–2500 µs），<code>targets[]</code> / <code>angles[]</code> 两个数组做 20 ms 一拍的平滑；S2 小臂内部取反，S4 夹爪限位 0–90°。</li>
   <li>上位机 <code>arm_serial_host.py</code>（1194 行）和单文件 Web Serial 版都能拖 5 个关节反算角度、捕捉 / 保存轨迹帧、回放。</li>
   <li>方案定下来：以<strong>轨迹帧</strong>为动作单位——一帧就是 5 个角度，捕捉多帧 = 一段抓放动作。</li>
@@ -97,12 +97,13 @@
   <li><strong>上位机</strong>：Web Serial 单文件网页（<code>arm_serial_host.html</code>，Chrome / Edge）和 Tkinter + pyserial 版（<code>arm_serial_host.py</code>）：关节拖动反解、目标 / 实际回读、轨迹捕捉 / 回放、JSON 存载、自定义指令。</li>
   <li><strong>通信 / 指令</strong>：<code>h</code> <code>s</code>；单值统一设置、两值单舵机设置、五值批量设置；网页 <code>/set</code> <code>/all</code> <code>/status</code> <code>/raw</code>。</li>
 </ul>
+<h3>硬件清单</h3>
 <table class="kv">
-<tr><th>主控</th><td>ESP32-DevKitC-32E（ESP32-WROOM-32E、4 MB Flash、CH340C）+ ESP32 30P 扩展板 ×1</td></tr>
-<tr><th>执行器</th><td>MG995 金属齿舵机 ×5：S0 底座 D21 / S1 大臂 D19 / S2 小臂 D18 / S3 腕部 D5 / S4 夹爪 D17</td></tr>
-<tr><th>供电</th><td>9 V 2 A 适配器 ×1；舵机电源和 ESP32 共地</td></tr>
+<tr><th>主控</th><td>ESP32 主控：ESP32-DevKitC-32E（ESP32-WROOM-32E、4 MB Flash、CH340C）+ 30P 扩展板 ×1</td></tr>
+<tr><th>执行器</th><td>5 路 MG995 金属齿舵机：S0 底座 D21 / S1 大臂 D19 / S2 小臂 D18 / S3 腕部 D5 / S4 夹爪 D17</td></tr>
+<tr><th>供电</th><td>9 V 2 A 电源适配器 ×1 + DC 直流转接口；舵机电源和 ESP32 共地</td></tr>
 <tr><th>结构</th><td>3D 打印 PLA 件：机械臂主体 1–4、爪子、底座 + 4 条插脚、夹爪 7 件</td></tr>
-<tr><th>紧固 / 连线</th><td>M3 螺丝螺母、舵盘、杜邦线</td></tr>
+<tr><th>紧固 / 连线</th><td>螺丝若干（M3 + 螺母）、舵盘、杜邦线</td></tr>
 <tr><th>电脑端</th><td>Chrome / Edge（Web Serial）或 Python 3 + pyserial</td></tr>
 </table>
 <p><strong>核心嵌入式代码</strong>（<code>servo_control_serial_esp32.ino</code>）：指令只改 <code>targets[]</code>，主循环每 20 ms 让 <code>angles[]</code> 朝目标走一步，舵机永远不会「弹」；限位在写数组前统一夹住。</p>
@@ -157,7 +158,7 @@ void loop() {
 
   <footer class="sub-footer">
     &copy; 2026 沈裕洲（2026112709）&middot; 西南交通大学 · 集成电路学院 &middot; 从代码到实物：造你所想（COM）<br>
-    构建于 12-19 16:29（看到的时间不对就是缓存，按 Ctrl+Shift+R 强刷）
+    构建于 12-19 16:40（看到的时间不对就是缓存，按 Ctrl+Shift+R 强刷）
   </footer>
 </div>
 <script src="../js/main.js"></script>
